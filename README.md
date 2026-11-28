@@ -1,5 +1,7 @@
 # EvoTerra AI
 
+[Open the EvoTerra AI simulator on GitHub Pages](https://cyborg-ai-git.github.io/evoterra-ai-simulator/)
+
 Browser robot simulator · BETA 202611281608
 
 Open the GitHub Pages site in a WebGL2-capable browser. Review the keyboard map and acknowledge the license to enter the simulator. Front follow is the initial camera. Select **Simulate** to run the autonomous harvest. Select **Stop simulation** to drive manually using the arrow keys or WASD. Q and E move sideways.
