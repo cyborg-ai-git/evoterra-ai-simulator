@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+    <meta name="theme-color" content="#191b1d" />
+    <title>EvoTerra AI</title>
+    <link rel="preload" as="image" href="assets/logo_evoterra_ai.png" fetchpriority="high" />
+    <link rel="icon" type="image/png" href="assets/logo_evoterra_ai.png" />
+    <script src="./web_bootstrap-c688a7f3769cb2f5.js" integrity="sha384-2CpPDIy5vceXQ8oskV18Rto8oikZdAcUbnuuiVtJBVfLqmjZHbaDcZ/4AmnL44Qc"></script>
+    <!-- CSI RGB previews arrive through app_evo_spider, independently of metric calibration. -->
+    
+<script type="module">
+import init, * as bindings from './app_rospider-b0a2071feab8e7c3.js';
+const wasm = await window.evoLoadWasm(init, {"url":"./app_rospider-b0a2071feab8e7c3_bg.wasm","integrity":"sha384-zmQkeDEKctZLwSDWeR31Ew1xDrsm9IwIr2AxBhCFp9PYqjrI2HI1tK8RTf3Sb302","size":36262234,"chunks":[{"url":"./app_rospider-b0a2071feab8e7c3_bg.wasm.part00.wasm-chunk","integrity":"sha256-gJrCZ7CJMq1OiS0nh79x7C4Tt504ny5sY5nKu7PZub0=","compressedSize":1889773,"rawSize":6043706},{"url":"./app_rospider-b0a2071feab8e7c3_bg.wasm.part01.wasm-chunk","integrity":"sha256-zp+ImRYrnxynDSnoqd/bjAK9Mi6+SzktjFPD+MN4bmk=","compressedSize":1730579,"rawSize":6043706},{"url":"./app_rospider-b0a2071feab8e7c3_bg.wasm.part02.wasm-chunk","integrity":"sha256-6i5Fvt1QkB5TsFfKUD+toMUUEJ9QKkCtdUErMJH7GEc=","compressedSize":1714146,"rawSize":6043706},{"url":"./app_rospider-b0a2071feab8e7c3_bg.wasm.part03.wasm-chunk","integrity":"sha256-h+WME/yfXXIQAFc0n4S4bwTg5L46jSU3uXijhzeERAA=","compressedSize":1959111,"rawSize":6043706},{"url":"./app_rospider-b0a2071feab8e7c3_bg.wasm.part04.wasm-chunk","integrity":"sha256-BYBcEZiqlOpEIF5JGOKtvi4p/SBpONCoDd9c4xudQEI=","compressedSize":1643495,"rawSize":6043706},{"url":"./app_rospider-b0a2071feab8e7c3_bg.wasm.part05.wasm-chunk","integrity":"sha256-9JfM+1JkbCTprf27ozQRSsORWiSQ9BFM8OluG8/BQhM=","compressedSize":2516182,"rawSize":6043704}]});
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    
+    <link rel="stylesheet" href="./styles-c8abf21b93760fc0.css" integrity="sha384-KyDDh3drDrbHoH/TvnO5JuaoDmp2U7kJ5dfLF8sQhkV/SUslf7CunEc/+jI9peon"/>
+  <link rel="modulepreload" href="./app_rospider-b0a2071feab8e7c3.js" crossorigin="anonymous" integrity="sha384-LI/+MEKp98OsaaxS6m5fBnbIjL96n6r6aOVeWw9sc5pxe2etmKr58uwQK6fo5LVS"></head>
+  <body>
+    <canvas id="bevy"></canvas>
+    <div id="loading" role="dialog" aria-modal="true" aria-labelledby="boot-name">
+      <div class="loading-card">
+        <header class="boot-header">
+          <img src="assets/logo_evoterra_ai.png" alt="" width="46" height="46" fetchpriority="high" />
+          <div>
+            <strong id="boot-name">EvoTerra AI</strong>
+            <div class="boot-subtitle">Robot simulator</div>
+          </div>
+        </header>
+        <section class="overall" aria-label="Overall startup progress">
+          <div class="download-line"><strong>Startup progress</strong><span id="boot-count">0 / 6 checks</span></div>
+          <progress id="loading-progress" aria-label="Completed checks" value="0" max="6"></progress>
+          <p id="loading-status" role="status">Starting the simulator…</p>
+        </section>
+        <section id="download-panel" aria-label="WebAssembly download" hidden>
+          <div class="download-line"><strong>Download</strong><span id="download-bytes"></span></div>
+          <p id="download-eta">Estimating transfer time…</p>
+          <progress id="download-progress" max="1" value="0" aria-label="WebAssembly bytes received" aria-describedby="download-bytes download-eta"></progress>
+          <ol id="download-chunks" aria-label="Active transfers"></ol>
+        </section>
+        <section id="model-download" aria-label="Robot 3D model download" hidden>
+          <div class="download-line"><strong>Robot 3D model</strong><span id="model-bytes"></span></div>
+          <progress id="model-progress" aria-label="Robot model bytes received" aria-describedby="model-bytes model-eta"></progress>
+          <p id="model-eta" role="status">Connecting…</p>
+        </section>
+        <ol class="boot-checks" aria-label="Startup checks">
+          <li data-boot="runtime"><span aria-hidden="true" class="boot-flag">WAIT</span> WebAssembly support</li>
+          <li data-boot="download"><span aria-hidden="true" class="boot-flag">WAIT</span> Download and integrity</li>
+          <li data-boot="wasm"><span aria-hidden="true" class="boot-flag">WAIT</span> WASM initialization</li>
+          <li data-boot="renderer"><span aria-hidden="true" class="boot-flag">WAIT</span> Graphics renderer</li>
+          <li data-boot="model"><span aria-hidden="true" class="boot-flag">WAIT</span> Robot 3D model</li>
+          <li data-boot="joints"><span aria-hidden="true" class="boot-flag">WAIT</span> Kinematic chain</li>
+        </ol>
+      </div>
+    </div>
+    <script>
+      window.downloadEvoTextFile = (filename, contents) => {
+        const blob = new Blob([contents], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = filename;
+        anchor.style.display = "none";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+      // Use one GPU canvas pixel per visible viewport pixel on HiDPI displays.
+      // The untransformed CSS surface is divided by DPR; the compositor then
+      // scales it back to the exact viewport without forcing 2x supersampling.
+      const fitSimulator = () => {
+        const dpr = Math.max(1, window.devicePixelRatio || 1);
+        const root = document.documentElement.style;
+        root.setProperty("--sim-css-width", `${window.innerWidth / dpr}px`);
+        root.setProperty("--sim-css-height", `${window.innerHeight / dpr}px`);
+        root.setProperty("--sim-scale", String(dpr));
+      };
+      window.addEventListener("resize", fitSimulator, { passive: true });
+      fitSimulator();
+    </script>
+  </body>
+</html>
