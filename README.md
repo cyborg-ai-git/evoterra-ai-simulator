@@ -1,0 +1,7 @@
+# EvoTerra AI
+
+Browser robot simulator · BETA 202611281608
+
+Open the GitHub Pages site in a WebGL2-capable browser. Review the keyboard map and acknowledge the license to enter the simulator. Front follow is the initial camera. Select **Simulate** to run the autonomous harvest. Select **Stop simulation** to drive manually using the arrow keys or WASD. Q and E move sideways.
+
+This distribution contains the compiled WebAssembly application and its runtime assets. Project material is licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International. See [LICENSE.txt](LICENSE.txt). Third-party materials retain their respective licenses. Dry Mud Field 001 and Rock Ground textures are from Poly Haven (CC0).
