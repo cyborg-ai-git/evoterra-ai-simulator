@@ -2,8 +2,8 @@
 
 [Open the EvoTerra AI simulator on GitHub Pages](https://cyborg-ai-git.github.io/evoterra-ai-simulator/)
 
-Browser robot simulator · BETA 202611291117
+Browser robot simulator · BETA 202611291311
 
-Open the GitHub Pages site in a WebGL2-capable browser. Review the keyboard map and acknowledge the license to enter the simulator. The simulator opens in the Robot view. Choose Front follow to keep the camera ahead of the moving robot. Select **Simulate** to run the autonomous harvest. Select **Stop simulation** to drive manually using the arrow keys or WASD. Q and E move sideways.
+Open the GitHub Pages site in a WebGL2-capable browser. Review the keyboard map and accept the license and press **OK** to enter full screen. The simulator opens in the Robot view. Choose Front follow to keep the camera ahead of the moving robot. Select **Simulate** to run the autonomous harvest. The camera switches to Front follow when the initial survey finishes. Select **Stop simulation** to drive manually using the arrow keys or WASD. Q and E move sideways.
 
 This distribution contains the compiled WebAssembly application and its runtime assets. Project material is licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International. See [LICENSE.txt](LICENSE.txt). Third-party materials retain their respective licenses. Dry Mud Field 001 and Rock Ground textures and the Autumn Hilly Field, Kloofendal Partly Cloudy and Kloofendal Overcast panoramas are from Poly Haven (CC0).

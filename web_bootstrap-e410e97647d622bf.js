@@ -326,13 +326,16 @@ window.evoFullscreenState = () => {
   if (document.fullscreenElement || document.webkitFullscreenElement) return 1;
   return (document.fullscreenEnabled || document.webkitFullscreenEnabled) ? 0 : -1;
 };
-window.evoToggleFullscreen = async () => {
+window.evoEnterFullscreen = async () => {
+  if (window.evoFullscreenState() !== 0) return;
+  const root = document.documentElement;
   try {
-    if (window.evoFullscreenState() === 1)
-      await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-    else if (window.evoFullscreenState() === 0) {
-      const root = document.documentElement;
-      await (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
-    }
+    await (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
   } catch (error) { console.warn("Full screen unavailable", error); }
+};
+window.evoToggleFullscreen = async () => {
+  if (window.evoFullscreenState() !== 1) return window.evoEnterFullscreen();
+  try {
+    await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  } catch (error) { console.warn("Could not exit full screen", error); }
 };
