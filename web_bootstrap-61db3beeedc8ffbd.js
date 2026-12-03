@@ -246,80 +246,130 @@ function reportBootstrapFailure(error) {
 window.addEventListener("error", (event) => reportBootstrapFailure(event.error || event.message));
 window.addEventListener("unhandledrejection", (event) => reportBootstrapFailure(event.reason));
 
-// Bevy fetches the GLB separately after the renderer starts. Count the stream
-// consumed by its asset reader so a cold load still uses a single request.
+// One atomic record per robot asset and deployment path. Replacing the record
+// discards the old blob only once the verified replacement has been stored.
 const assetFetch = window.fetch.bind(window);
+const robotModelUrl = new URL("assets/rospider-official-cover-v1.glb", document.baseURI);
+const modelStore = "models";
+let pendingModel;
+
+function openModelCache() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("evoterra-robot-model", 1);
+    request.onupgradeneeded = () => request.result.createObjectStore(modelStore);
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function modelRecord(db, replacement) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(modelStore, replacement ? "readwrite" : "readonly");
+    const store = tx.objectStore(modelStore);
+    const key = robotModelUrl.pathname;
+    const request = replacement ? store.put(replacement, key) : store.get(key);
+    tx.oncomplete = () => resolve(request.result);
+    tx.onabort = () => reject(tx.error || new Error("Model cache transaction aborted"));
+  });
+}
+
+async function downloadModel(hash, size, signal, progress) {
+  const url = new URL(robotModelUrl);
+  url.searchParams.set("blake3", hash);
+  const response = await assetFetch(url, {cache: "no-store", signal});
+  if (!response.ok) throw new Error("Robot model download failed (HTTP " + response.status + ")");
+  const reader = response.body.getReader();
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  try {
+    while (true) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      if (value.length > size - offset) throw new Error("Robot model exceeds the expected size");
+      bytes.set(value, offset);
+      offset += value.length;
+      progress(offset);
+    }
+    if (offset !== size) throw new Error("Incomplete robot model");
+    return bytes;
+  } catch (error) {
+    await reader.cancel().catch(() => {});
+    throw error;
+  } finally { reader.releaseLock(); }
+}
+
+async function loadRobotModel(signal) {
+  if (!window.wasmBindings) {
+    await new Promise(resolve => window.addEventListener("TrunkApplicationStarted", resolve, {once: true}));
+  }
+  const {robotModelHash, robotModelSize, modelBlake3} = window.wasmBindings;
+  const hash = robotModelHash();
+  const size = robotModelSize();
+  const panel = document.getElementById("model-download");
+  const bar = document.getElementById("model-progress");
+  const label = document.getElementById("model-bytes");
+  const eta = document.getElementById("model-eta");
+  panel.hidden = false;
+  bar.max = size;
+  bar.value = 0;
+  label.textContent = formatMiB(size) + " MiB";
+  eta.textContent = "Checking saved model…";
+  let db;
+  try {
+    let saved;
+    try {
+      db = await openModelCache();
+      saved = await modelRecord(db);
+      if (saved?.hash === hash && saved.blob?.size === size &&
+          modelBlake3(new Uint8Array(await saved.blob.arrayBuffer())) === hash) {
+        bar.value = size;
+        eta.textContent = "Loaded from browser cache · BLAKE3 verified";
+        return saved.blob;
+      }
+    } catch (error) { console.warn("Could not read the robot model cache", error); }
+
+    const start = performance.now();
+    let lastDraw = -Infinity;
+    eta.textContent = "Downloading robot model…";
+    const bytes = await downloadModel(hash, size, signal, received => {
+      const now = performance.now();
+      if (now - lastDraw < 90 && received !== size) return;
+      lastDraw = now;
+      bar.value = received;
+      label.textContent = formatMiB(received) + " / " + formatMiB(size) + " MiB";
+      if (received) eta.textContent = formatSeconds((now - start) / 1000 * (size - received) / received) + " remaining";
+    });
+    if (modelBlake3(bytes) !== hash) throw new Error("Robot model BLAKE3 mismatch");
+    const blob = new Blob([bytes], {type: "model/gltf-binary"});
+    let stored = false;
+    if (db) {
+      try {
+        await modelRecord(db, {hash, blob});
+        stored = true;
+      } catch (error) { console.warn("Could not save the verified robot model", error); }
+    }
+    eta.textContent = "Downloaded in " + formatSeconds((performance.now() - start) / 1000)
+      + (stored ? " · verified and cached" : " · verified for this session");
+    return blob;
+  } catch (error) {
+    eta.textContent = error.message;
+    window.setEvoLoadingState(error.message, "failed");
+    throw error;
+  } finally { db?.close(); }
+}
+
 window.fetch = async (input, options) => {
   const url = new URL(input instanceof Request ? input.url : input, document.baseURI);
   const method = options?.method || (input instanceof Request ? input.method : "GET");
-  if (method !== "GET" || url.origin !== location.origin ||
-      url.pathname !== new URL("assets/rospider-official-cover-v1.glb", document.baseURI).pathname) {
-    return assetFetch(input, options);
+  if (method !== "GET" || url.href !== robotModelUrl.href) return assetFetch(input, options);
+  // Serialize cold starts in different tabs. Recheck storage after acquiring the lock.
+  if (!pendingModel) {
+    const signal = options?.signal || (input instanceof Request ? input.signal : undefined);
+    const load = () => loadRobotModel(signal);
+    const result = navigator.locks ? navigator.locks.request("evoterra:" + url.pathname, load) : load();
+    pendingModel = result.finally(() => { pendingModel = undefined; });
   }
-
-  const panel = document.getElementById("model-download");
-  if (!panel) return assetFetch(input, options);
-  const bar = document.getElementById("model-progress");
-  const bytes = document.getElementById("model-bytes");
-  const eta = document.getElementById("model-eta");
-  panel.hidden = false;
-  bar.removeAttribute("value");
-  bytes.textContent = "0 MiB";
-  eta.textContent = "Connecting…";
-  const start = performance.now();
-  let received = 0, total = 0, lastDraw = -Infinity;
-  const prefix = new Uint8Array(12);
-  const paint = (finished = false) => {
-    const now = performance.now();
-    if (!finished && now - lastDraw < 90) return;
-    lastDraw = now;
-    if (total) { bar.max = total; bar.value = received; }
-    bytes.textContent = formatMiB(received) + (total ? " / " + formatMiB(total) : "") + " MiB";
-    const seconds = (now - start) / 1000;
-    if (finished) eta.textContent = "Downloaded in " + formatSeconds(seconds) + " · preparing the 3D scene…";
-    else if (received && total && seconds > 0.2) eta.textContent =
-      formatSeconds(seconds * Math.max(0, total - received) / received) + " remaining";
-    else eta.textContent = "Receiving model…";
-  };
-  try {
-    const response = await assetFetch(input, options);
-    if (!response.ok || !response.body) {
-      eta.textContent = response.ok ? "Waiting for the 3D scene…" : "Download failed (HTTP " + response.status + ")";
-      return response;
-    }
-    if (!response.headers.has("content-encoding")) total = Number(response.headers.get("content-length")) || 0;
-    const reader = response.body.getReader();
-    const body = new ReadableStream({
-      async pull(controller) {
-        try {
-          const {value, done} = await reader.read();
-          if (done) {
-            if (total && total !== received) throw new Error("Incomplete robot model");
-            total = received;
-            paint(true);
-            controller.close();
-            return;
-          }
-          if (received < 12) {
-            prefix.set(value.subarray(0, 12 - received), received);
-            if (received + value.length >= 12 && new DataView(prefix.buffer).getUint32(0, true) === 0x46546c67)
-              total = new DataView(prefix.buffer).getUint32(8, true);
-          }
-          received += value.byteLength;
-          paint();
-          controller.enqueue(value);
-        } catch (error) {
-          eta.textContent = "Model download interrupted";
-          controller.error(error);
-        }
-      },
-      cancel(reason) { eta.textContent = "Model download cancelled"; return reader.cancel(reason); }
-    });
-    return new Response(body, {headers: response.headers, status: response.status, statusText: response.statusText});
-  } catch (error) {
-    eta.textContent = "Could not fetch the robot model";
-    throw error;
-  }
+  return new Response(await pendingModel);
 };
 
 window.evoFullscreenState = () => {
