@@ -2,7 +2,7 @@
 
 [Open the EvoTerra AI simulator on GitHub Pages](https://cyborg-ai-git.github.io/evoterra-ai-simulator/)
 
-Browser robot simulator · BETA 202612031756
+Browser robot simulator · BETA 202612041628
 
 The robot model is verified with BLAKE3 and cached in your browser. Returning to the simulator reuses the saved model until it changes or you clear site data.
 
