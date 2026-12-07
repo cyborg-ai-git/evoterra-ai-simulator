@@ -11,8 +11,8 @@
     <!-- CSI RGB previews arrive through app_evo_spider, independently of metric calibration. -->
     
 <script type="module">
-import init, * as bindings from './app_rospider-1a976547d2a22cf0.js';
-const wasm = await window.evoLoadWasm(init, {"url":"./app_rospider-1a976547d2a22cf0_bg.wasm","integrity":"sha384-x9OL1oyP4LjPsKbqOn0oqUagvrB9iD67CbHqGR1jA2G3HgDzbEhVglD25kHlJL93","size":37970004,"chunks":[{"url":"./app_rospider-1a976547d2a22cf0_bg.wasm.part00.wasm-chunk","integrity":"sha256-lpxI8x9fdQwuHrzfHpwKW3QkEnMSvk0kkg4EpxZNTU8=","compressedSize":1999443,"rawSize":6328334},{"url":"./app_rospider-1a976547d2a22cf0_bg.wasm.part01.wasm-chunk","integrity":"sha256-GHKq5nBkRSz1kY4MOl3s1Dg7yBQL66iTGN97tVKQ7pQ=","compressedSize":1832677,"rawSize":6328334},{"url":"./app_rospider-1a976547d2a22cf0_bg.wasm.part02.wasm-chunk","integrity":"sha256-UV9t1qHitJyr83Lq2MrGQ2c/WgePqDQSZush2Ojvic4=","compressedSize":1787322,"rawSize":6328334},{"url":"./app_rospider-1a976547d2a22cf0_bg.wasm.part03.wasm-chunk","integrity":"sha256-L/oY4aPRZRxwBgzRd2XKz+SPzIpQZyn1cQLjLJZ5Chc=","compressedSize":2071759,"rawSize":6328334},{"url":"./app_rospider-1a976547d2a22cf0_bg.wasm.part04.wasm-chunk","integrity":"sha256-en2DhIr+/TCADOSN4X0STib9/2abjBehMTLJhEmzYvc=","compressedSize":1689258,"rawSize":6328334},{"url":"./app_rospider-1a976547d2a22cf0_bg.wasm.part05.wasm-chunk","integrity":"sha256-8/msL45T53EveTzGixDJHGugEO4VPCK5B/4zWbVbz74=","compressedSize":2625366,"rawSize":6328334}]});
+import init, * as bindings from './app_rospider-bb34f80546293cf5.js';
+const wasm = await window.evoLoadWasm(init, {"url":"./app_rospider-bb34f80546293cf5_bg.wasm","integrity":"sha384-mQe77Qt4I37SuqwCVfCwEBCyq7XEf8VOqQcM+l4MgXWancnKf1KuSZhu0aotd6nN","size":38006639,"chunks":[{"url":"./app_rospider-bb34f80546293cf5_bg.wasm.part00.wasm-chunk","integrity":"sha256-XWfHdldiIOW8Yu12Z1bpXnzxllfX5qMmZFfsseiZWWI=","compressedSize":2001321,"rawSize":6334440},{"url":"./app_rospider-bb34f80546293cf5_bg.wasm.part01.wasm-chunk","integrity":"sha256-IoFh+6PILIpDsdbpvoE4BHokv7gi+YnRZ28f1ongCzI=","compressedSize":1835933,"rawSize":6334440},{"url":"./app_rospider-bb34f80546293cf5_bg.wasm.part02.wasm-chunk","integrity":"sha256-sRVuCF9P6jCTWzYjJDsC3OydeeQXMDLCaaVThx/hOLs=","compressedSize":1788470,"rawSize":6334440},{"url":"./app_rospider-bb34f80546293cf5_bg.wasm.part03.wasm-chunk","integrity":"sha256-uF+PWf9xc32XfiKeOWy10zQRT5rLPQ0+OvXonUIUc4E=","compressedSize":2074583,"rawSize":6334440},{"url":"./app_rospider-bb34f80546293cf5_bg.wasm.part04.wasm-chunk","integrity":"sha256-QxHa1mIsXeBzaXpcYoN4D/dFaY1T4UTwqMWo73LSLVQ=","compressedSize":1692151,"rawSize":6334440},{"url":"./app_rospider-bb34f80546293cf5_bg.wasm.part05.wasm-chunk","integrity":"sha256-N6duHKaUioskoQLC3JoEGu3rrS9MJWnSN+t3i/gdIFo=","compressedSize":2628079,"rawSize":6334439}]});
 
 
 window.wasmBindings = bindings;
@@ -22,8 +22,8 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
     
-    <link rel="stylesheet" href="./styles-8d3a7d84e663ec7b.css" integrity="sha384-cKvMaOK+sAcQRGsZQEXr+Y5woL6rqmkze1vufiiMKwYErrVwaLRbOwrhy9na1GO5"/>
-  <link rel="modulepreload" href="./app_rospider-1a976547d2a22cf0.js" crossorigin="anonymous" integrity="sha384-HsBiu8T8UAafey8Pe7w7tHyFGiRvOeen6AnL2oSAjQ38TQ/1POHHCJ2g7k++f+wc"></head>
+    <link rel="stylesheet" href="./styles-e3ed1d0def8a4bb.css" integrity="sha384-pSJpgOr9aFvavzUC7IVkxx64y4tKx6WMFmmMuClqN92K6U+tpNJoX9EyVHCWcCq8"/>
+  <link rel="modulepreload" href="./app_rospider-bb34f80546293cf5.js" crossorigin="anonymous" integrity="sha384-4MZQNQMP9CH+AHFWQE4mXcPngCTGebuQ+dcm7QL/4DBm5gThSjIq4x/aKvgZ9cce"></head>
   <body>
     <canvas id="bevy"></canvas>
     <script>
@@ -94,18 +94,6 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
         anchor.remove();
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       };
-      // Use one GPU canvas pixel per visible viewport pixel on HiDPI displays.
-      // The untransformed CSS surface is divided by DPR; the compositor then
-      // scales it back to the exact viewport without forcing 2x supersampling.
-      const fitSimulator = () => {
-        const dpr = Math.max(1, window.devicePixelRatio || 1);
-        const root = document.documentElement.style;
-        root.setProperty("--sim-css-width", `${window.innerWidth / dpr}px`);
-        root.setProperty("--sim-css-height", `${window.innerHeight / dpr}px`);
-        root.setProperty("--sim-scale", String(dpr));
-      };
-      window.addEventListener("resize", fitSimulator, { passive: true });
-      fitSimulator();
     </script>
   </body>
 </html>
