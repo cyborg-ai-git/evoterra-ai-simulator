@@ -11,8 +11,8 @@
     <!-- CSI RGB previews arrive through app_evo_spider, independently of metric calibration. -->
     
 <script type="module">
-import init, * as bindings from './app_rospider-5596ef23b220a7cc.js';
-const wasm = await window.evoLoadWasm(init, {"url":"./app_rospider-5596ef23b220a7cc_bg.wasm","integrity":"sha384-cQX2YRwitFXRuMLoYO87DVdFj1Euqx4LWqqdRKs2fck6nCkL5VRSUIko/dI5l3vp","size":37915063,"chunks":[{"url":"./app_rospider-5596ef23b220a7cc_bg.wasm.part00.wasm-chunk","integrity":"sha256-xFaKiRwrf9K150b2suQ7glIgQlU6cet5Ycnz5k2Iqcc=","compressedSize":1988254,"rawSize":6319178},{"url":"./app_rospider-5596ef23b220a7cc_bg.wasm.part01.wasm-chunk","integrity":"sha256-bvjcj9szUg4BiNMREaIUjmjwh5YYmaBUMMg1F4fio+Y=","compressedSize":1824008,"rawSize":6319178},{"url":"./app_rospider-5596ef23b220a7cc_bg.wasm.part02.wasm-chunk","integrity":"sha256-lmEJn+RgZ1xmga2snnnP6Sr8ywwlk04mExwXZ23FoUU=","compressedSize":1792060,"rawSize":6319178},{"url":"./app_rospider-5596ef23b220a7cc_bg.wasm.part03.wasm-chunk","integrity":"sha256-+LT4ChuGLVtaPVJY72Y113mTg0qbKC5o93JIi9nfNcg=","compressedSize":2068173,"rawSize":6319178},{"url":"./app_rospider-5596ef23b220a7cc_bg.wasm.part04.wasm-chunk","integrity":"sha256-6qPrBqxso+cN7Yh1xLt9ROHnIq8xVe6dYGnM9Dg6oiI=","compressedSize":1690187,"rawSize":6319178},{"url":"./app_rospider-5596ef23b220a7cc_bg.wasm.part05.wasm-chunk","integrity":"sha256-ry8V/vxc8a2u6hdG6kKhJtL1e2E6ZZ0BZJfZ/OAstWE=","compressedSize":2619909,"rawSize":6319173}]});
+import init, * as bindings from './app_rospider-1a976547d2a22cf0.js';
+const wasm = await window.evoLoadWasm(init, {"url":"./app_rospider-1a976547d2a22cf0_bg.wasm","integrity":"sha384-x9OL1oyP4LjPsKbqOn0oqUagvrB9iD67CbHqGR1jA2G3HgDzbEhVglD25kHlJL93","size":37970004,"chunks":[{"url":"./app_rospider-1a976547d2a22cf0_bg.wasm.part00.wasm-chunk","integrity":"sha256-lpxI8x9fdQwuHrzfHpwKW3QkEnMSvk0kkg4EpxZNTU8=","compressedSize":1999443,"rawSize":6328334},{"url":"./app_rospider-1a976547d2a22cf0_bg.wasm.part01.wasm-chunk","integrity":"sha256-GHKq5nBkRSz1kY4MOl3s1Dg7yBQL66iTGN97tVKQ7pQ=","compressedSize":1832677,"rawSize":6328334},{"url":"./app_rospider-1a976547d2a22cf0_bg.wasm.part02.wasm-chunk","integrity":"sha256-UV9t1qHitJyr83Lq2MrGQ2c/WgePqDQSZush2Ojvic4=","compressedSize":1787322,"rawSize":6328334},{"url":"./app_rospider-1a976547d2a22cf0_bg.wasm.part03.wasm-chunk","integrity":"sha256-L/oY4aPRZRxwBgzRd2XKz+SPzIpQZyn1cQLjLJZ5Chc=","compressedSize":2071759,"rawSize":6328334},{"url":"./app_rospider-1a976547d2a22cf0_bg.wasm.part04.wasm-chunk","integrity":"sha256-en2DhIr+/TCADOSN4X0STib9/2abjBehMTLJhEmzYvc=","compressedSize":1689258,"rawSize":6328334},{"url":"./app_rospider-1a976547d2a22cf0_bg.wasm.part05.wasm-chunk","integrity":"sha256-8/msL45T53EveTzGixDJHGugEO4VPCK5B/4zWbVbz74=","compressedSize":2625366,"rawSize":6328334}]});
 
 
 window.wasmBindings = bindings;
@@ -22,10 +22,30 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
     
-    <link rel="stylesheet" href="./styles-c8abf21b93760fc0.css" integrity="sha384-KyDDh3drDrbHoH/TvnO5JuaoDmp2U7kJ5dfLF8sQhkV/SUslf7CunEc/+jI9peon"/>
-  <link rel="modulepreload" href="./app_rospider-5596ef23b220a7cc.js" crossorigin="anonymous" integrity="sha384-q/zHG8qi+NipRD579YL0FsvPXRM2+/R/vJ2JlmUdsFWpRUWTs0xPEruh/ANe1oOl"></head>
+    <link rel="stylesheet" href="./styles-8d3a7d84e663ec7b.css" integrity="sha384-cKvMaOK+sAcQRGsZQEXr+Y5woL6rqmkze1vufiiMKwYErrVwaLRbOwrhy9na1GO5"/>
+  <link rel="modulepreload" href="./app_rospider-1a976547d2a22cf0.js" crossorigin="anonymous" integrity="sha384-HsBiu8T8UAafey8Pe7w7tHyFGiRvOeen6AnL2oSAjQ38TQ/1POHHCJ2g7k++f+wc"></head>
   <body>
     <canvas id="bevy"></canvas>
+    <script>
+      // Keep browser pinch zoom and horizontal history navigation off the scene.
+      const sceneCanvas = document.getElementById("bevy");
+      sceneCanvas.addEventListener("wheel", event => {
+        event.preventDefault();
+        if (event.deltaMode !== WheelEvent.DOM_DELTA_PIXEL) return;
+        // A browser pinch carries ctrlKey without a physical keypress. Tag zoom
+        // before winit converts pixels to device pixels and loses that distinction.
+        const notch = event.deltaX === 0 && [100, 120].includes(Math.abs(event.deltaY));
+        if (event.ctrlKey || event.metaKey || notch) {
+          event.stopImmediatePropagation();
+          sceneCanvas.dispatchEvent(new WheelEvent("wheel", {
+            deltaMode: WheelEvent.DOM_DELTA_LINE,
+            deltaY: event.deltaY * (notch ? 0.0125 : 0.1),
+            clientX: event.clientX, clientY: event.clientY,
+            ctrlKey: event.ctrlKey, metaKey: event.metaKey, cancelable: true,
+          }));
+        }
+      }, { capture: true, passive: false });
+    </script>
     <div id="loading" role="dialog" aria-modal="true" aria-labelledby="boot-name">
       <div class="loading-card">
         <header class="boot-header">

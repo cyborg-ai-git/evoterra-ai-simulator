@@ -4,6 +4,8 @@ body { font-family: Ubuntu, Cantarell, "Noto Sans", system-ui, sans-serif; }
    Winit therefore allocates approximately one WebGL pixel per visible pixel,
    while the simulator fills landscape, portrait and resized Codex panels. */
 canvas {
+  touch-action: none;
+  overscroll-behavior: contain;
   position: fixed;
   left: 0;
   top: 0;
