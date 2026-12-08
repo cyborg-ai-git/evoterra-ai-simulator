@@ -71,3 +71,5 @@ canvas {
   #download-chunks li span:nth-child(2) { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { #loading { transition: none; } }
+
+#graphics-retry { margin-top: 10px; padding: 7px 14px; border: 0; border-radius: 5px; background: #e2b64e; color: #191b1d; font: inherit; cursor: pointer; }

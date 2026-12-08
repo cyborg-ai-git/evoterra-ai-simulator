@@ -30,7 +30,7 @@ function bootStatus(message) {
 
 window.setEvoLoadingState = (message, state) => {
   const overlay = document.getElementById("loading");
-  if (!overlay || overlay.dataset.state === "ready") return;
+  if (!overlay || overlay.dataset.state === "ready" || overlay.dataset.state === "failed") return;
   bootStatus(message);
   if (state === "renderer") {
     setBootFlag("renderer", "OK");
@@ -42,6 +42,7 @@ window.setEvoLoadingState = (message, state) => {
     setBootFlag("joints", "OK");
     overlay.dataset.state = "ready";
     window.setTimeout(() => {
+      if (overlay.dataset.state !== "ready") return;
       overlay.classList.add("ready");
       overlay.setAttribute("aria-hidden", "true");
     }, 750);
@@ -371,6 +372,26 @@ window.fetch = async (input, options) => {
   }
   return new Response(await pendingModel);
 };
+
+window.evoCompactGraphics = () =>
+  navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) <= 500;
+
+// The graphics context can be lost after the loading panel has disappeared.
+document.addEventListener("webglcontextlost", event => {
+  if (event.target.id !== "bevy") return;
+  const overlay = document.getElementById("loading");
+  if (!overlay) return;
+  overlay.dataset.state = "failed";
+  overlay.classList.remove("ready");
+  overlay.removeAttribute("aria-hidden");
+  setBootFlag("renderer", "FAIL");
+  bootStatus("The browser lost the 3D graphics context. Reload to restart the simulator.");
+  const retry = document.getElementById("graphics-retry");
+  if (retry) {
+    retry.hidden = false;
+    retry.onclick = () => window.location.reload();
+  }
+}, true);
 
 window.evoFullscreenState = () => {
   if (document.fullscreenElement || document.webkitFullscreenElement) return 1;
