@@ -2,9 +2,9 @@
 
 [Open the EvoTerra AI simulator on GitHub Pages](https://cyborg-ai-git.github.io/evoterra-ai-simulator/)
 
-Browser robot simulator · BETA 202612091830
+Browser robot simulator · BETA 202612101243
 
-The robot model is verified with BLAKE3 and cached in your browser. Returning to the simulator reuses the saved model until it changes or you clear site data.
+The browser caches the robot model and individual compressed WebAssembly chunks by BLAKE3 hash. Returning visitors reuse verified assets and download missing or changed chunks.
 
 Open the GitHub Pages site in a WebGL2-capable browser. Review the keyboard map and accept the license and press **OK** to enter full screen. The simulator opens in the Robot view. Choose Front follow to keep the camera ahead of the moving robot. With **Orbit** or **Pan** selected, move two fingers together over the scene on a trackpad or touchscreen. Pinch or turn the mouse wheel to zoom. Ctrl+drag orbits and Alt+drag pans. Select **Simulate** to run the autonomous harvest. Use the **Playback** slider for 1× to 10× simulation speed. **Route** displays the numbered visit order and **Mapped hollows** shows depressions observed by the front camera. The camera switches to Front follow when the initial survey finishes. Select **Stop simulation** to drive manually using the arrow keys or WASD. Q and E move sideways. The robot starts seated at **Home**, two metres from the nearest flower, and stands before walking. Select **Go Home** to park there. **Reset simulation** restores the robot, battery and flowers for another run on the same field. The robot also returns there after harvesting or when the estimated energy needed to get back reaches its battery budget.
 

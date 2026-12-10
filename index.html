@@ -7,12 +7,12 @@
     <title>EvoTerra AI</title>
     <link rel="preload" as="image" href="assets/logo_evoterra_ai.png" fetchpriority="high" />
     <link rel="icon" type="image/png" href="assets/logo_evoterra_ai.png" />
-    <script src="./web_bootstrap-8b09272eb6783bf6.js" integrity="sha384-xGxsTLvDzodSfzzJgNYY9kZYrtK2FBYtO5EBC0yVLMLmdnYzH2tN0N0IAGuUHyjJ"></script>
+    <script src="./web_bootstrap-73497f4e8faa651c.js" integrity="sha384-Uk+4bHpbAFZWGzBz8wvM5BhqA8G9xSa/8HnWc4t/WBRaA0Hk6kOryzBRp5raJWCQ"></script>
     <!-- CSI RGB previews arrive through app_evo_spider, independently of metric calibration. -->
     
 <script type="module">
-import init, * as bindings from './app_rospider-d8d061392e315d60.js';
-const wasm = await window.evoLoadWasm(init, {"url":"./app_rospider-d8d061392e315d60_bg.wasm","integrity":"sha384-QHJO0hdeRGOPOdsxkt3B4vQ8Ov78A86hMKWAJgjRYzkhJYB7URFV758512i2yxsc","size":39041510,"chunks":[{"url":"./app_rospider-d8d061392e315d60_bg.wasm.part00.wasm-chunk","integrity":"sha256-OLb4ieH7AH9Gbm3Uqjby0Awhx7G7HiS7xakfr44/OjE=","compressedSize":2080444,"rawSize":6506919},{"url":"./app_rospider-d8d061392e315d60_bg.wasm.part01.wasm-chunk","integrity":"sha256-4Ie/3oT64LRBYsdjnaLh7lJao8LmlFq8IfpcVLCbAEQ=","compressedSize":1922242,"rawSize":6506919},{"url":"./app_rospider-d8d061392e315d60_bg.wasm.part02.wasm-chunk","integrity":"sha256-gAjVgpdf9flnb3/f/CNgcuEjSr0nL8WT1FwrTFZqAwA=","compressedSize":1852559,"rawSize":6506919},{"url":"./app_rospider-d8d061392e315d60_bg.wasm.part03.wasm-chunk","integrity":"sha256-HknSpfTr/zaPf5U1mSRnk6CaZEnm6F/OCn2jRPcNKeo=","compressedSize":2153208,"rawSize":6506919},{"url":"./app_rospider-d8d061392e315d60_bg.wasm.part04.wasm-chunk","integrity":"sha256-ORdetPZLHWVyO0v3XYCowDKQ23Q27Ssz+n2RguVqu1k=","compressedSize":1755745,"rawSize":6506919},{"url":"./app_rospider-d8d061392e315d60_bg.wasm.part05.wasm-chunk","integrity":"sha256-5nmPTyypq0AV3JCnXfD0L8hZKYRTjXGtzU3HDWg5Lcs=","compressedSize":2735856,"rawSize":6506915}]});
+import init, * as bindings from './app_rospider-2a9d1fec5dda570d.js';
+const wasm = await window.evoLoadWasm(init, {"url":"./app_rospider-2a9d1fec5dda570d_bg.wasm","integrity":"sha384-bVUysGuuGlwDzQ20zu92g4HoqkX2H9TFNbTYwMDvi6b2XOUmWan20G77jos6+T2a","size":39056325,"chunks":[{"url":"./app_rospider-2a9d1fec5dda570d_bg.wasm.part00.wasm-chunk","integrity":"sha256-dL1nU26QLvHDVQoQ6NJgQz4ih+b8wiXgEcvYL7MbgsA=","compressedSize":2082481,"rawSize":6509388,"blake3":"664a35a5d958fc0935eaad12cacf31429df0394504447911978e64757f436b9d"},{"url":"./app_rospider-2a9d1fec5dda570d_bg.wasm.part01.wasm-chunk","integrity":"sha256-MJb4Lc3If0tHTO9t6q3T1z9pK8lx7nVOFerBT4Pya8M=","compressedSize":1922422,"rawSize":6509388,"blake3":"f683d5fabddcef016f1eade588e18319b843d0d66d87a86979eeea2910c6da28"},{"url":"./app_rospider-2a9d1fec5dda570d_bg.wasm.part02.wasm-chunk","integrity":"sha256-5ZjKNVEjRalFwLBAGhaADlIr8iWuTa3Dl/Mg1w9R2a8=","compressedSize":1854013,"rawSize":6509388,"blake3":"91fac5b255055f641641f41ee4e834e721410b72e358f6c4b85ce3cf40ed0081"},{"url":"./app_rospider-2a9d1fec5dda570d_bg.wasm.part03.wasm-chunk","integrity":"sha256-889Fpk8oFaVMjDJyhMKnt1nuT2/+veddAnunxtWi06g=","compressedSize":2153796,"rawSize":6509388,"blake3":"0e84f480e48361f81a4cb6f25b18aba813caa317fc84d12c3f64da9084297653"},{"url":"./app_rospider-2a9d1fec5dda570d_bg.wasm.part04.wasm-chunk","integrity":"sha256-a7X+oPjM4S5MT+hXcgZCGNHjKxK9cuGtb2zd4nkCj2c=","compressedSize":1757904,"rawSize":6509388,"blake3":"d0e0b50e3df8586456c78668f9f59293987919bd0d2cb112dc2bdb0eaa5ebe4d"},{"url":"./app_rospider-2a9d1fec5dda570d_bg.wasm.part05.wasm-chunk","integrity":"sha256-L+RATBqD1ywIVA0fWA++2k5/mwxywbGEGDRAdyFmG1A=","compressedSize":2736122,"rawSize":6509385,"blake3":"6b3d246cd42650d49527f9850bc817d949be7c158737dfa6c1d55d5566764ec8"}]});
 
 
 window.wasmBindings = bindings;
@@ -23,7 +23,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 </script>
     
     <link rel="stylesheet" href="./styles-ed6788c350ea8316.css" integrity="sha384-c7V+M+J0odIUPP+QdmILRtBA3qrVJVInuzniED/CJgrJzc0GQDrqh/xD3XGip0QB"/>
-  <link rel="modulepreload" href="./app_rospider-d8d061392e315d60.js" crossorigin="anonymous" integrity="sha384-M0oQi/GQNBV/6GZQ8CcGerlEY4d87tZQoZkqwjJl4IyQaY7c0TGR4qdZlk9r2c6L"></head>
+  <link rel="modulepreload" href="./app_rospider-2a9d1fec5dda570d.js" crossorigin="anonymous" integrity="sha384-b1wSyxYiuIXuk4e/9GwWheVC2yGYnNVqyFzKWo+V2bUvLLzPyfHjwaUXh0gRX538"></head>
   <body>
     <canvas id="bevy"></canvas>
     <script>

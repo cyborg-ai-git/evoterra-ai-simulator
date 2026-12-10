@@ -163,6 +163,11 @@ async function readVerified(url, size, integrity, signal, onBytes) {
     } finally { reader.releaseLock(); }
   } else accept(new Uint8Array(await response.arrayBuffer()));
   if (offset !== size) throw new Error("WASM download is incomplete");
+  await verifyBytes(bytes, integrity, signal);
+  return bytes;
+}
+
+async function verifyBytes(bytes, integrity, signal) {
   if (globalThis.crypto?.subtle) {
     const [algorithm, expected] = integrity.split("-");
     const digest = await crypto.subtle.digest(algorithm.replace("sha","SHA-"), bytes);
@@ -172,17 +177,57 @@ async function readVerified(url, size, integrity, signal, onBytes) {
     try { await (await fetch(local, {integrity, signal})).arrayBuffer(); }
     finally { URL.revokeObjectURL(local); }
   }
-  return bytes;
+}
+
+// Cache the compressed representation so a warm start reads the same bytes
+// that the release manifest authenticates. Private browsing / quota failure
+// must never prevent an otherwise valid bundle from starting.
+function chunkCacheKey(part) {
+  if (!/^[0-9a-f]{64}$/.test(part.blake3)) return null;
+  return new URL("./.evo-cache/wasm/" + part.blake3, document.baseURI).href;
+}
+
+async function obtainChunk(chunk, cache, key, signal, progress) {
+  if (cache && key) {
+    try {
+      const hit = await cache.match(key);
+      if (hit) {
+        const bytes = new Uint8Array(await hit.arrayBuffer());
+        if (bytes.length !== chunk.compressedSize) throw new Error("Cached WASM chunk size mismatch");
+        await verifyBytes(bytes, chunk.integrity, signal);
+        progress(bytes.length);
+        return { bytes, cached: true };
+      }
+    } catch (error) {
+      console.warn("Could not use cached WASM chunk", error);
+    }
+  }
+  const bytes = await readVerified(chunk.url, chunk.compressedSize, chunk.integrity, signal, progress);
+  if (cache && key) {
+    try { await cache.put(key, new Response(bytes)); }
+    catch (error) { console.warn("Could not persist WASM chunk", error); }
+  }
+  return { bytes, cached: false };
 }
 
 async function loadWasmChunks(bundle, transferStart) {
   const request = new AbortController();
   let complete = 0;
+  let cacheHits = 0;
   const meter = showDownload(bundle.chunks.map(part => part.compressedSize), "Chunk", transferStart);
+  const keys = bundle.chunks.map(chunkCacheKey);
+  let cache;
+  let previous = [];
+  if (keys.every(Boolean) && globalThis.isSecureContext) {
+    try {
+      cache = await caches.open("evoterra-wasm-v1:" + new URL(".", document.baseURI).pathname);
+      previous = await cache.keys();
+    } catch (error) { console.warn("WASM cache unavailable", error); }
+  }
   try {
     const parts = await Promise.all(bundle.chunks.map(async (chunk, i) => {
-      const compressed = await readVerified(chunk.url, chunk.compressedSize, chunk.integrity,
-        request.signal, n => meter.add(i,n));
+      const { bytes: compressed, cached } = await obtainChunk(chunk, cache, keys[i], request.signal, n => meter.add(i,n));
+      if (cached) cacheHits++;
       const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
       const raw = await new Response(stream).blob();
       if (raw.size !== chunk.rawSize) throw new Error("Invalid WASM chunk size");
@@ -192,11 +237,22 @@ async function loadWasmChunks(bundle, transferStart) {
     }));
     const wasm = new Blob(parts, { type: "application/wasm" });
     if (wasm.size !== bundle.size) throw new Error("Invalid WASM module size");
+    if (cache) {
+      const current = new Set(keys);
+      await Promise.allSettled(previous.filter(entry => !current.has(entry.url)).map(entry => cache.delete(entry)));
+    }
     return new Response(wasm, { headers: { "Content-Type": "application/wasm" } });
   } catch (error) {
     request.abort();
     throw error;
-  } finally { meter.close(); }
+  } finally {
+    meter.close();
+    if (complete === bundle.chunks.length && cacheHits > 0) {
+      document.getElementById("download-eta").textContent =
+        cacheHits + " of " + complete + " chunks loaded from browser cache · " +
+        formatSeconds((performance.now() - transferStart) / 1000) + " total";
+    }
+  }
 }
 
 window.evoLoadWasm = async (init, bundle) => {
