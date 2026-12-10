@@ -2,7 +2,7 @@
 
 [Open the EvoTerra AI simulator on GitHub Pages](https://cyborg-ai-git.github.io/evoterra-ai-simulator/)
 
-Browser robot simulator · BETA 202612101243
+Browser robot simulator · BETA 202612101732
 
 The browser caches the robot model and individual compressed WebAssembly chunks by BLAKE3 hash. Returning visitors reuse verified assets and download missing or changed chunks.
 
